@@ -1,0 +1,49 @@
+:root {
+  /* GALOPADORÉ Monochrome Palette */
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-graphite: #212121;
+  --color-dark-grey: #454545;
+  --color-silver-grey: #bdbdbd;
+
+  /* Semantic Surface & Ink Tokens (Dark Mode Default) */
+  --color-bg: var(--color-black);
+  --color-surface: var(--color-graphite);
+  --color-divider: var(--color-dark-grey);
+  --color-text: var(--color-white);
+  --color-text-muted: var(--color-silver-grey);
+
+  /* Editorial Typography */
+  --font-display: 'Noto Serif', Georgia, serif;
+  --font-sans: 'Noto Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
+  --font-zh: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+
+  /* Type Scale */
+  --text-label: 0.75rem;
+  --text-body: 1rem; /* 16px */
+  --leading-body: 1.5;
+  --text-display: clamp(2rem, 3vw + 1rem, 3rem); /* 32px mobile -> 48px desktop */
+  --leading-display: 1.15;
+  --tracking-label: 0.14em;
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 8rem;
+
+  /* Layout */
+  --container-max: 80rem;
+  --container-pad: clamp(1.25rem, 4vw, 3rem);
+
+  /* Layers */
+  --z-webgl: 0;
+  --z-content: 10;
+  --z-header: 20;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 200ms;
+  --duration-base: 450ms;
+}

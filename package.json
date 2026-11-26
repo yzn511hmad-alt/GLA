@@ -1,0 +1,25 @@
+{
+  "name": "gla",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@rive-app/canvas": "latest",
+    "gsap": "latest",
+    "lenis": "latest",
+    "meshoptimizer": "latest",
+    "three": "latest"
+  },
+  "devDependencies": {
+    "@types/three": "latest",
+    "typescript": "latest",
+    "vite": "latest",
+    "vite-plugin-glsl": "latest"
+  }
+}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 260" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+  <defs>
+    <!-- Exact single stepped motif unit: 7x6 grid scaled x10 (70x60) -->
+    <g id="gla-motif">
+      <!-- Central upper vertical bar (x:30..40, y:0..30) -->
+      <rect x="30" y="0" width="10" height="30" />
+      <!-- Left stepped wing (3 steps top & bottom, outer wall y:10..40, inner wall y:30..60) -->
+      <path d="M30 30 H20 V20 H10 V10 H0 V40 H10 V50 H20 V60 H30 Z" />
+      <!-- Right stepped wing (mirrored around x=35) -->
+      <path d="M40 30 H50 V20 H60 V10 H70 V40 H60 V50 H50 V60 H40 Z" />
+    </g>
+  </defs>
+  <g transform="translate(2, 4)">
+    <!-- 2 columns x 4 rows matching Page 4 Signature Pattern -->
+    <use href="#gla-motif" x="0" y="0" />
+    <use href="#gla-motif" x="70" y="0" />
+    <use href="#gla-motif" x="0" y="60" />
+    <use href="#gla-motif" x="70" y="60" />
+    <use href="#gla-motif" x="0" y="120" />
+    <use href="#gla-motif" x="70" y="120" />
+    <use href="#gla-motif" x="0" y="180" />
+    <use href="#gla-motif" x="70" y="180" />
+  </g>
+</svg>
