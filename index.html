@@ -136,39 +136,41 @@
       <main id="top">
         <!-- Full-Viewport Depth-Layered Cinematic Hero -->
         <section class="hero" aria-labelledby="hero-title">
-          <!-- Synced depth stage (video + cutout move in lockstep on scroll & pointer parallax) -->
+          <!-- Synced depth stage (.hero__stage = scroll parallax, .hero__camera = unified breathing layer with 0px subpixel drift) -->
           <div class="hero__stage" data-hero-stage>
-            <!-- Layer 1: True 2.5K (2560x1440) AI 60fps Video on Desktop / Lightweight 720p on Mobile -->
-            <video
-              id="hero-video"
-              class="hero__media hero__video"
-              poster="./assets/hero-poster.webp"
-              muted
-              playsinline
-              preload="auto"
-              aria-hidden="true"
-            ></video>
+            <div class="hero__camera" data-hero-camera>
+              <!-- Layer 1: True 2.5K (2560x1440) AI 60fps Video on Desktop / Lightweight 720p on Mobile -->
+              <video
+                id="hero-video"
+                class="hero__media hero__video"
+                poster="./assets/hero-poster.webp"
+                muted
+                playsinline
+                preload="auto"
+                aria-hidden="true"
+              ></video>
 
-            <!-- Layer 2 (Strictly Behind the Settled Horse): Editorial Optical-Split Wordmark -->
-            <div class="hero__wordmark-layer" data-wordmark-layer aria-hidden="true">
-              <div class="hero__wordmark hero__wordmark--split" data-hero-wordmark>
-                <span class="hero__wordmark-part">GALOP</span>
-                <span class="hero__wordmark-gap" aria-hidden="true"></span>
-                <span class="hero__wordmark-part">ADOR&Eacute;</span>
+              <!-- Layer 2 (Strictly Behind the Settled Horse): Editorial Optical-Split Wordmark -->
+              <div class="hero__wordmark-layer" data-wordmark-layer aria-hidden="true">
+                <div class="hero__wordmark hero__wordmark--split" data-hero-wordmark>
+                  <span class="hero__wordmark-part">GALOP</span>
+                  <span class="hero__wordmark-gap" aria-hidden="true"></span>
+                  <span class="hero__wordmark-part">ADOR&Eacute;</span>
+                </div>
               </div>
-            </div>
 
-            <!-- Layer 3 (Pixel-Identical 2.5K Final-Frame Cutout): Zero Quality/Color Jump Behind GALOP · ADORÉ -->
-            <img
-              id="hero-cutout"
-              class="hero__media hero__cutout"
-              src="./assets/hero-horse-cutout.webp"
-              alt=""
-              aria-hidden="true"
-              decoding="async"
-              fetchpriority="low"
-              data-hero-cutout
-            />
+              <!-- Layer 3 (Pixel-Identical 2.5K Final-Frame Cutout): BiRefNet Neural Matte Behind GALOP · ADORÉ -->
+              <img
+                id="hero-cutout"
+                class="hero__media hero__cutout"
+                src="./assets/hero-horse-cutout.webp"
+                alt=""
+                aria-hidden="true"
+                decoding="async"
+                fetchpriority="low"
+                data-hero-cutout
+              />
+            </div>
           </div>
 
           <!-- Layer 4: Subtle Interactive Three.js WebGL Atmospheric Shimmer -->
