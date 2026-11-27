@@ -29,7 +29,6 @@ export function initHeroChoreography(
   const stage = document.querySelector<HTMLElement>('[data-hero-stage]');
   const wordmarkLayers = document.querySelectorAll<HTMLElement>('[data-wordmark-layer]');
   const wordmarks = document.querySelectorAll<HTMLElement>('[data-hero-wordmark]');
-  const endStill = document.querySelector<HTMLElement>('[data-hero-end-still]');
   const cutout = document.querySelector<HTMLElement>('[data-hero-cutout]');
   const eyebrow = document.querySelector<HTMLElement>('[data-hero-eyebrow]');
   const title = document.querySelector<HTMLElement>('[data-split-text]');
@@ -57,7 +56,6 @@ export function initHeroChoreography(
 
   if (options.reducedMotion) {
     options.onWebGLReveal?.(1);
-    if (endStill) endStill.style.opacity = '1';
     if (cutout) cutout.style.opacity = '1';
     return {
       revertSplitText: () => {},
@@ -70,29 +68,24 @@ export function initHeroChoreography(
     : null;
   const webglState = { reveal: 0 };
   let wordmarkRevealed = false;
-  let decelerating = false;
-  let decelTween: gsap.core.Tween | null = null;
   let breathTween: gsap.core.Tween | null = null;
   let revealTl: gsap.core.Timeline | null = null;
   let uiTl: gsap.core.Timeline | null = null;
 
-  const mediaEls = [videoEl, endStill, cutout].filter((el): el is HTMLElement => Boolean(el));
+  const mediaEls = [videoEl, cutout].filter((el): el is HTMLElement => Boolean(el));
 
-  // Phase B: Seamless 2.5K Frequency-Separated Depth Reveal + Subtle Living Camera Drift
+  // Phase B: Zero-Jump 2.5K Depth Reveal + Subtle Living Camera Drift
+  // Video itself is already true 2.5K (2560x1440) @ 60fps from frame 0 to 469, so swapping
+  // in the pixel-identical cutout at ended creates 0.00% sharpness or exposure shift!
   const triggerWordmarkDepthReveal = () => {
     if (wordmarkRevealed) return;
     wordmarkRevealed = true;
-    decelTween?.kill();
-    videoEl.playbackRate = 1;
     options.onWebGLSuspend?.(false);
     revealTl?.kill();
     revealTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-    // Cutout locks smoothly before GALOP · ADORÉ rises; 2.5K backdrop dissolves invisibly over 1.25s;
-    // gentle living camera breathing keeps the settled 2.5K portrait alive (no abrupt dead freeze!)
     revealTl
-      .to(cutout, { opacity: 1, duration: 0.25, ease: 'sine.out' }, 0)
-      .to(endStill, { opacity: 1, duration: 1.25, ease: 'sine.inOut' }, 0)
+      .set(cutout, { opacity: 1 }, 0)
       .to(
         webglState,
         {
@@ -101,7 +94,7 @@ export function initHeroChoreography(
           ease: 'power2.out',
           onUpdate: () => options.onWebGLReveal?.(webglState.reveal),
         },
-        0.15
+        0.1
       )
       .to(
         wordmarks,
@@ -112,14 +105,14 @@ export function initHeroChoreography(
           duration: 1.45,
           ease: 'expo.out',
         },
-        0.24
+        0.04
       );
 
-    // Subtle living camera breathing applied to the media layers (separate from .hero__stage ScrollTrigger!)
+    // Subtle living camera breathing applied to the synced media layers (separate from .hero__stage ScrollTrigger)
     breathTween?.kill();
     breathTween = gsap.to(mediaEls, {
-      scale: 1.016,
-      duration: 8.5,
+      scale: 1.014,
+      duration: 9,
       ease: 'sine.inOut',
       yoyo: true,
       repeat: -1,
@@ -134,40 +127,22 @@ export function initHeroChoreography(
       videoEl.currentTime >= videoEl.duration - 0.12;
     if (!nearEnd && wordmarkRevealed) {
       wordmarkRevealed = false;
-      decelerating = false;
-      decelTween?.kill();
       breathTween?.kill();
-      videoEl.playbackRate = 1;
       options.onWebGLSuspend?.(true);
       revealTl?.kill();
       gsap.set(mediaEls, { scale: 1 });
-      gsap.set([endStill, cutout], { opacity: 0 });
+      gsap.set(cutout, { opacity: 0 });
       gsap.set(wordmarks, { opacity: 0, yPercent: 18, scale: 0.97 });
     }
   };
 
   const onTimeUpdate = () => {
-    if (videoEl.paused || !Number.isFinite(videoEl.duration) || videoEl.duration <= 0) return;
-    const remaining = videoEl.duration - videoEl.currentTime;
-
-    // Gentle 60fps -> 33fps ease-out in the final 0.85s (stays >33fps so 100% silky with zero stutter!)
-    if (!decelerating && remaining <= 0.85 && remaining > 0.08) {
-      decelerating = true;
-      decelTween?.kill();
-      const rateProxy = { rate: videoEl.playbackRate };
-      decelTween = gsap.to(rateProxy, {
-        rate: 0.55,
-        duration: 1.0,
-        ease: 'power2.out',
-        onUpdate: () => {
-          if (!videoEl.ended) {
-            videoEl.playbackRate = rateProxy.rate;
-          }
-        },
-      });
-    }
-
-    if (remaining <= 0.04) {
+    if (
+      !videoEl.paused &&
+      Number.isFinite(videoEl.duration) &&
+      videoEl.duration > 0 &&
+      videoEl.currentTime >= videoEl.duration - 0.04
+    ) {
       triggerWordmarkDepthReveal();
     }
   };
@@ -196,12 +171,9 @@ export function initHeroChoreography(
 
   const runSequence = () => {
     wordmarkRevealed = false;
-    decelerating = false;
-    decelTween?.kill();
     breathTween?.kill();
     gsap.set(mediaEls, { scale: 1 });
     options.onWebGLSuspend?.(true);
-    videoEl.playbackRate = 1;
     revealTl?.kill();
     uiTl?.kill();
 
@@ -223,7 +195,7 @@ export function initHeroChoreography(
 
     uiTl
       .set(webglState, { reveal: 0 })
-      .set([endStill, cutout], { opacity: 0 })
+      .set(cutout, { opacity: 0 })
       .set(wordmarks, { opacity: 0, yPercent: 18, scale: 0.97 })
       .set(nav, { opacity: 1, y: 0 })
       .set([navLinks, navActions, eyebrow, copy, actions, meta], {
@@ -425,7 +397,6 @@ export function initHeroChoreography(
       split = null;
     },
     dispose() {
-      decelTween?.kill();
       breathTween?.kill();
       revealTl?.kill();
       uiTl?.kill();

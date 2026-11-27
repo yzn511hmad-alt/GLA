@@ -66,21 +66,12 @@ export function attachAdaptiveHeroVideo(
   profile: QualityProfile
 ): void {
   const base = import.meta.env.BASE_URL;
-  const isHiResDesktop =
-    profile.tier !== 'low' &&
-    !profile.saveData &&
-    (profile.tier === 'high' || window.innerWidth * (window.devicePixelRatio || 1) >= 1920);
-
-  // 3-tier hardware-decoded H.264 (+faststart):
-  // - Hi-res / high-tier desktop: True 2.5K (2560x1440) AI-upscaled @ 60fps
-  // - Standard desktop: Supersampled 1080p AI @ 60fps
-  // - Mobile / low-tier / Save-Data: Lightweight 720p (1.13 MB)
-  let src = `${base}assets/hero-horse-1080p.mp4`;
-  if (profile.tier === 'low' || profile.saveData) {
-    src = `${base}assets/hero-horse-720p.mp4`;
-  } else if (isHiResDesktop) {
-    src = `${base}assets/hero-horse-2k.mp4`;
-  }
+  // Consistent 2.5K (2560x1440) AI @ 60fps (3.97 MB +faststart) across all desktops/laptops
+  // so there is ZERO resolution jump at video end; lightweight 720p (1.13 MB) on mobile/save-data.
+  const src =
+    profile.tier === 'low' || profile.saveData
+      ? `${base}assets/hero-horse-720p.mp4`
+      : `${base}assets/hero-horse-2k.mp4`;
 
   videoEl.innerHTML = '';
   const el = document.createElement('source');

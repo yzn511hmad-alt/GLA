@@ -395,23 +395,16 @@ button {
   user-select: none;
 }
 
-/* Layer 1: Untouched Full-Color Video */
+/* Layer 1: True 2.5K 60fps Full-Color Video */
 .hero__video {
   z-index: 1;
-}
-
-/* Layer 1.5: Frequency-Separated Seamless 2.5K (2560x1440) Settled Upgrade Still */
-.hero__end-still {
-  z-index: 2;
-  opacity: 0;
-  will-change: opacity;
 }
 
 /* Layer 2: Giant Wordmark Positioned Behind the Narrow Upper Ears/Poll for Full Legibility */
 .hero__wordmark-layer {
   position: absolute;
   inset: 0;
-  z-index: 3;
+  z-index: 2;
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -450,13 +443,9 @@ button {
   flex-shrink: 0;
 }
 
-/* Layer 3: Pixel-Aligned 2.5K Seamless Foreground Cutout */
-.hero__cutout-picture {
-  display: contents;
-}
-
+/* Layer 3: Pixel-Identical 2.5K Foreground Cutout */
 .hero__cutout {
-  z-index: 4;
+  z-index: 3;
   opacity: 0;
   will-change: opacity;
 }
