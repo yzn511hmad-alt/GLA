@@ -374,14 +374,13 @@ button {
   background-color: var(--color-black);
 }
 
-/* Synced Stage (Video + Wordmark + BiRefNet Cutout share exact cover box, zero idle scale jitter) */
+/* Synced Stage (Video + Wordmark + BiRefNet Cutout stay at native 1.0 scale at rest & on scroll) */
 .hero__stage {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   z-index: 1;
-  will-change: transform;
 }
 
 .hero__media {

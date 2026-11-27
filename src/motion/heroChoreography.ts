@@ -26,7 +26,6 @@ export function initHeroChoreography(
   const brandSub = document.querySelector<HTMLElement>('[data-brand-sub]');
   const navLinks = document.querySelector<HTMLElement>('.nav-links');
   const navActions = document.querySelector<HTMLElement>('.nav-actions');
-  const stage = document.querySelector<HTMLElement>('[data-hero-stage]');
   const wordmarkLayers = document.querySelectorAll<HTMLElement>('[data-wordmark-layer]');
   const wordmarks = document.querySelectorAll<HTMLElement>('[data-hero-wordmark]');
   const cutout = document.querySelector<HTMLElement>('[data-hero-cutout]');
@@ -321,23 +320,9 @@ export function initHeroChoreography(
     startWhenVisible();
   }
 
-  // ScrollTrigger depth zoom on scroll
+  // ScrollTrigger depth parallax (wordmark glides gently behind the horse; horse media stays at native scale 1.0 for zero scroll shimmer)
   const scrollCtx = gsap.context(() => {
     if (!heroSection) return;
-
-    if (stage) {
-      gsap.to(stage, {
-        scale: 1.09,
-        yPercent: -4,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: heroSection,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-      });
-    }
 
     // Animate the outer wrappers ([data-wordmark-layer]) on scroll so ScrollTrigger never
     // conflicts with the inner [data-hero-wordmark] entrance opacity/yPercent!
@@ -346,8 +331,8 @@ export function initHeroChoreography(
         wordmarkLayers,
         { yPercent: 0, opacity: 1 },
         {
-          yPercent: 22,
-          opacity: 0.15,
+          yPercent: 18,
+          opacity: 0.12,
           ease: 'none',
           scrollTrigger: {
             trigger: heroSection,
