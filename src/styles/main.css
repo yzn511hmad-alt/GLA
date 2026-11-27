@@ -374,7 +374,7 @@ button {
   background-color: var(--color-black);
 }
 
-/* Synced Stage (.hero__stage = scroll parallax, .hero__camera = unified breathing compositor layer) */
+/* Synced Stage (Video + Wordmark + BiRefNet Cutout share exact cover box, zero idle scale jitter) */
 .hero__stage {
   position: absolute;
   inset: 0;
@@ -382,15 +382,6 @@ button {
   height: 100%;
   z-index: 1;
   will-change: transform;
-}
-
-.hero__camera {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  will-change: transform;
-  transform-origin: center center;
 }
 
 .hero__media {
@@ -401,7 +392,6 @@ button {
   object-fit: cover;
   /* Keeps the horse's ears comfortably below the top navbar even on wide/short Chrome windows (e.g. 1920x915) */
   object-position: center 12%;
-  backface-visibility: hidden;
   pointer-events: none;
   user-select: none;
 }

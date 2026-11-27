@@ -27,7 +27,6 @@ export function initHeroChoreography(
   const navLinks = document.querySelector<HTMLElement>('.nav-links');
   const navActions = document.querySelector<HTMLElement>('.nav-actions');
   const stage = document.querySelector<HTMLElement>('[data-hero-stage]');
-  const camera = document.querySelector<HTMLElement>('[data-hero-camera]');
   const wordmarkLayers = document.querySelectorAll<HTMLElement>('[data-wordmark-layer]');
   const wordmarks = document.querySelectorAll<HTMLElement>('[data-hero-wordmark]');
   const cutout = document.querySelector<HTMLElement>('[data-hero-cutout]');
@@ -69,13 +68,13 @@ export function initHeroChoreography(
     : null;
   const webglState = { reveal: 0 };
   let wordmarkRevealed = false;
-  let breathTween: gsap.core.Tween | null = null;
   let revealTl: gsap.core.Timeline | null = null;
   let uiTl: gsap.core.Timeline | null = null;
 
-  // Phase B: Zero-Jump 2.5K Depth Reveal + Unified Living Camera Drift
-  // Video itself is already true 2.5K (2560x1440) @ 60fps from frame 0 to 469, and .hero__camera
-  // scales video + wordmark + cutout as ONE shared GPU compositor layer (0.000px subpixel drift!).
+  // Phase B: Zero-Jump 2.5K Depth Reveal
+  // Video itself is true 2.5K (2560x1440) @ 60fps from frame 0 to 469, locking rock-steady
+  // (0.000px scale drift/shimmer) into the pixel-identical BiRefNet cutout while WebGL
+  // atmospheric sunlight provides subtle ambient life without shifting fine hairs or type.
   const triggerWordmarkDepthReveal = () => {
     if (wordmarkRevealed) return;
     wordmarkRevealed = true;
@@ -106,19 +105,6 @@ export function initHeroChoreography(
         },
         0.04
       );
-
-    // Subtle living camera breathing on the unified .hero__camera wrapper (separate from .hero__stage ScrollTrigger)
-    breathTween?.kill();
-    if (camera) {
-      breathTween = gsap.to(camera, {
-        scale: 1.012,
-        duration: 9,
-        ease: 'sine.inOut',
-        yoyo: true,
-        repeat: -1,
-        force3D: true,
-      });
-    }
   };
 
   const onPlaying = () => {
@@ -129,10 +115,8 @@ export function initHeroChoreography(
       videoEl.currentTime >= videoEl.duration - 0.12;
     if (!nearEnd && wordmarkRevealed) {
       wordmarkRevealed = false;
-      breathTween?.kill();
       options.onWebGLSuspend?.(true);
       revealTl?.kill();
-      if (camera) gsap.set(camera, { scale: 1 });
       gsap.set(cutout, { opacity: 0 });
       gsap.set(wordmarks, { opacity: 0, yPercent: 18, scale: 0.97 });
     }
@@ -173,8 +157,6 @@ export function initHeroChoreography(
 
   const runSequence = () => {
     wordmarkRevealed = false;
-    breathTween?.kill();
-    if (camera) gsap.set(camera, { scale: 1 });
     options.onWebGLSuspend?.(true);
     revealTl?.kill();
     uiTl?.kill();
@@ -399,7 +381,6 @@ export function initHeroChoreography(
       split = null;
     },
     dispose() {
-      breathTween?.kill();
       revealTl?.kill();
       uiTl?.kill();
       scrollCtx.revert();
