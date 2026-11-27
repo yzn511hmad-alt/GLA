@@ -66,21 +66,26 @@ export function attachAdaptiveHeroVideo(
   profile: QualityProfile
 ): void {
   const base = import.meta.env.BASE_URL;
-  // Prioritize hardware-decoded H.264 (+faststart) for zero-stutter GPU playback across all desktops
-  const sources: Array<{ src: string; type: string }> =
-    profile.tier === 'low' || profile.saveData
-      ? [{ src: `${base}assets/hero-horse-720p.mp4`, type: 'video/mp4' }]
-      : [
-          { src: `${base}assets/hero-horse-1080p.mp4`, type: 'video/mp4' },
-          { src: `${base}assets/hero-horse-1080p.webm`, type: 'video/webm; codecs="vp9, opus"' },
-        ];
+  const isHiResDesktop =
+    profile.tier !== 'low' &&
+    !profile.saveData &&
+    (profile.tier === 'high' || window.innerWidth * (window.devicePixelRatio || 1) >= 1920);
+
+  // 3-tier hardware-decoded H.264 (+faststart):
+  // - Hi-res / high-tier desktop: True 2.5K (2560x1440) AI-upscaled @ 60fps
+  // - Standard desktop: Supersampled 1080p AI @ 60fps
+  // - Mobile / low-tier / Save-Data: Lightweight 720p (1.13 MB)
+  let src = `${base}assets/hero-horse-1080p.mp4`;
+  if (profile.tier === 'low' || profile.saveData) {
+    src = `${base}assets/hero-horse-720p.mp4`;
+  } else if (isHiResDesktop) {
+    src = `${base}assets/hero-horse-2k.mp4`;
+  }
 
   videoEl.innerHTML = '';
-  for (const s of sources) {
-    const el = document.createElement('source');
-    el.src = s.src;
-    el.type = s.type;
-    videoEl.appendChild(el);
-  }
+  const el = document.createElement('source');
+  el.src = src;
+  el.type = 'video/mp4';
+  videoEl.appendChild(el);
   videoEl.load();
 }
